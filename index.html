@@ -66,6 +66,122 @@
 }
 </script>
 
+<!-- DECEMBER PROMOTIONAL BANNER STYLING -->
+<style>
+
+#csp-december-banner {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #780c1c,
+    #b4142b,
+    #780c1c
+  );
+  color: #ffffff;
+  border-top: 2px solid #e5bd68;
+  border-bottom: 2px solid #e5bd68;
+  text-decoration: none;
+  padding: 13px 0;
+  position: relative;
+  cursor: pointer;
+}
+
+#csp-december-banner[hidden] {
+  display: none !important;
+}
+
+.csp-promo-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: cspDecemberScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.csp-promo-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex: 1 0 auto;
+  min-width: 100vw;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.csp-promo-content span {
+  display: inline-block;
+}
+
+.csp-promo-content strong {
+  color: #ffdb88;
+  font-weight: 900;
+}
+
+.csp-promo-divider {
+  color: #e5bd68;
+  margin: 0 25px;
+  font-size: 13px;
+}
+
+@keyframes cspDecemberScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+#csp-december-banner:hover .csp-promo-track,
+#csp-december-banner:focus .csp-promo-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 600px) {
+
+  #csp-december-banner {
+    padding: 12px 0;
+  }
+
+  .csp-promo-content {
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .csp-promo-divider {
+    margin: 0 18px;
+  }
+
+  .csp-promo-track {
+    animation-duration: 28s;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .csp-promo-track {
+    animation: none;
+    min-width: 0;
+  }
+
+  #csp-december-banner {
+    overflow-x: auto;
+  }
+
+  .csp-promo-content[aria-hidden="true"] {
+    display: none;
+  }
+
+}
+
+</style>
+
 </head>
 
 <body>
@@ -93,6 +209,112 @@
 
 </nav>
 </header>
+
+<!-- DECEMBER PROMOTIONAL BANNER -->
+
+<a id="csp-december-banner"
+   href="order.html"
+   aria-label="December specials: 40% off all digital cards, R80 for posters and menus, R80 for all wedding invitations. Valid until 31 December 2026. Order now."
+   hidden>
+
+<div class="csp-promo-track">
+
+<div class="csp-promo-content">
+
+<span>🎄 <strong>DECEMBER FESTIVE SPECIALS</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span><strong>40% OFF</strong> ALL DIGITAL CARDS</span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span>POSTERS &amp; MENUS — <strong>R80</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span>ALL WEDDING INVITATIONS — <strong>R80</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span>VALID UNTIL <strong>31 DECEMBER 2026</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span><strong>ORDER NOW →</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+</div>
+
+<div class="csp-promo-content" aria-hidden="true">
+
+<span>🎄 <strong>DECEMBER FESTIVE SPECIALS</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span><strong>40% OFF</strong> ALL DIGITAL CARDS</span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span>POSTERS &amp; MENUS — <strong>R80</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span>ALL WEDDING INVITATIONS — <strong>R80</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span>VALID UNTIL <strong>31 DECEMBER 2026</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+<span><strong>ORDER NOW →</strong></span>
+
+<span class="csp-promo-divider">◆</span>
+
+</div>
+
+</div>
+
+</a>
+
+<!-- AUTOMATIC PROMOTION EXPIRY -->
+
+<script>
+(function () {
+
+  const banner = document.getElementById(
+    "csp-december-banner"
+  );
+
+  const startDate = new Date(
+    "2026-12-01T00:00:00+02:00"
+  ).getTime();
+
+  const expiryDate = new Date(
+    "2027-01-01T00:00:00+02:00"
+  ).getTime();
+
+  function updateBanner() {
+
+    const now = Date.now();
+
+    banner.hidden = !(
+      now >= startDate &&
+      now < expiryDate
+    );
+
+  }
+
+  updateBanner();
+
+  setInterval(updateBanner, 60000);
+
+})();
+</script>
+
+<!-- END DECEMBER PROMOTIONAL BANNER -->
 
 <main>
 
@@ -187,7 +409,7 @@
 
 <a class="legal-link" href="terms.html#privacy">Privacy notice</a>
 
-  <a href="about.html">About Us</a>
+<a href="about.html">About Us</a>
 
 </footer>
 
